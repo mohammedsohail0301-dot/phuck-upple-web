@@ -173,6 +173,60 @@
     revealTargets.forEach((el) => el.classList.add("visible"));
   }
 
+  // Live GitHub Star Count (graceful fallback if offline / rate-limited)
+  const navStarCount = document.getElementById("nav-star-count");
+  const modalStarCount = document.getElementById("modal-star-count");
+  fetch("https://api.github.com/repos/mohammedsohail0301-dot/phuck-upple", {
+    headers: { Accept: "application/vnd.github+json" },
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || typeof data.stargazers_count !== "number") return;
+      const count = data.stargazers_count.toLocaleString();
+      if (navStarCount) navStarCount.textContent = count;
+      if (modalStarCount) modalStarCount.textContent = count;
+    })
+    .catch(() => {});
+
+  // Post-Download "LOOT SECURED" Modal (prompts 1-click GitHub star + next setup step)
+  const lootModal = document.getElementById("loot-modal");
+  const btnCloseLoot = document.getElementById("btn-close-loot");
+  const lootMacBox = document.getElementById("loot-mac-box");
+  const lootAndroidBox = document.getElementById("loot-android-box");
+
+  function openLootModal(kind) {
+    if (!lootModal) return;
+    if (lootMacBox) lootMacBox.classList.toggle("hidden", kind !== "mac");
+    if (lootAndroidBox) lootAndroidBox.classList.toggle("hidden", kind !== "android");
+    lootModal.classList.remove("hidden");
+  }
+
+  function closeLootModal() {
+    if (lootModal) lootModal.classList.add("hidden");
+  }
+
+  document.querySelectorAll('a[href$="phuck-upple.dmg"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      setTimeout(() => openLootModal("mac"), 180);
+    });
+  });
+
+  document.querySelectorAll('a[href$="app-release.apk"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      setTimeout(() => openLootModal("android"), 180);
+    });
+  });
+
+  if (btnCloseLoot) btnCloseLoot.addEventListener("click", closeLootModal);
+  if (lootModal) {
+    lootModal.querySelectorAll("[data-close-modal]").forEach((el) => {
+      el.addEventListener("click", closeLootModal);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLootModal();
+  });
+
   // Ambient Tactical Floating Shards (Canvas)
   const canvas = document.getElementById("fx-canvas");
   if (canvas && !prefersReducedMotion) {

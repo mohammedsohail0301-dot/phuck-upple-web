@@ -36,7 +36,7 @@
 
     <div class="nav-actions">
       <a class="btn-hud btn-ghost-sm" href="https://github.com/mohammedsohail0301-dot/phuck-upple" target="_blank" rel="noopener noreferrer">
-        GITHUB
+        &#x2605; STAR <span id="nav-star-count" class="star-pill mono">--</span>
       </a>
       <a class="btn-hud btn-green-sm" href="https://github.com/mohammedsohail0301-dot/phuck-upple/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
         DROP v1.0.0
@@ -488,6 +488,52 @@
       Disclaimer: Not affiliated with Apple Inc., Google LLC, or Electronic Arts. Bundled macOS binary notices (scrcpy, adb, FFmpeg) are listed in <code>THIRD_PARTY_NOTICES.txt</code>.
     </p>
   </footer>
+
+  <!-- Apex-Style Post-Download "LOOT SECURED" Modal -->
+  <div id="loot-modal" class="loot-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loot-title">
+    <div class="loot-backdrop" data-close-modal="1"></div>
+    <div class="loot-card">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <div class="loot-top mono">
+        <span class="step-badge badge-green">LOOT SECURED</span>
+        <button id="btn-close-loot" class="mini-hud-btn" type="button">ESC / CLOSE</button>
+      </div>
+
+      <h3 id="loot-title" class="loot-title">DOWNLOAD <span class="accent-green">STARTED.</span></h3>
+      <p id="loot-subtitle" class="loot-sub">
+        If <strong>phuck-upple</strong> saved you from ecosystem lock-in, drop a quick star on GitHub — it takes 1 click and helps more devs find it!
+      </p>
+
+      <a
+        class="btn-chamfer btn-primary loot-star-btn"
+        href="https://github.com/mohammedsohail0301-dot/phuck-upple"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="btn-kicker mono">SUPPORT THE BUILD // <span id="modal-star-count">--</span> STARS</span>
+        <span class="btn-main">&#x2605; DROP A STAR ON GITHUB &#x2197;</span>
+      </a>
+
+      <div id="loot-mac-box" class="loot-mac-box">
+        <span class="mono hash-label">NEXT ON MACBOOK // ONE-TIME UNLOCK COMMAND</span>
+        <div class="cmd-box">
+          <code id="modal-cmd-xattr" class="mono">xattr -cr /Applications/phuck-upple.app</code>
+          <button class="copy-btn mono" type="button" data-copy="modal-cmd-xattr">COPY</button>
+        </div>
+      </div>
+
+      <div id="loot-android-box" class="loot-mac-box hidden">
+        <span class="mono hash-label">NEXT ON ANDROID // PLAY PROTECT CHECK</span>
+        <p class="alt-note mono" style="margin-top: 6px;">
+          Pause Play Protect &rarr; install <code>app-release.apk</code> &rarr; turn Play Protect <strong>right back ON</strong> &amp; scan to verify 0 threats!
+        </p>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="hud-toast mono" role="status" aria-live="polite">COPIED &#x2713;</div>
 
