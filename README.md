@@ -8,7 +8,7 @@ Tactical 2.5D green / black / white landing & interactive install-guide website 
 3. Click **Deploy**.
 
 ## Custom Hero Video
-Replace `public/hero.mp4` (and optionally `public/hero-poster.png`) with your own 16:9 MP4 anytime — the site loads it automatically.
+Replace `assets/hero.mp4` (and optionally `assets/hero-poster.png`) with your own 16:9 MP4 anytime — the site loads it automatically.
 
 ## App Repository
 https://github.com/mohammedsohail0301-dot/phuck-upple
