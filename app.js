@@ -68,7 +68,7 @@
   });
 
   // Interactive Step Checkboxes + Tactical Progress Bar (localStorage)
-  const STORAGE_KEY = "phuck_upple_guide_v1";
+  const STORAGE_KEY = "macbridge_guide_v1";
   const checks = document.querySelectorAll(".step-check");
   const progressFill = document.getElementById("progress-fill");
   const progressPct = document.getElementById("progress-pct");
@@ -205,13 +205,13 @@
     if (lootModal) lootModal.classList.add("hidden");
   }
 
-  document.querySelectorAll('a[href$="phuck-upple.dmg"]').forEach((link) => {
+  document.querySelectorAll('a[href$="MacBridge.dmg"]').forEach((link) => {
     link.addEventListener("click", () => {
       setTimeout(() => openLootModal("mac"), 180);
     });
   });
 
-  document.querySelectorAll('a[href$="app-release.apk"]').forEach((link) => {
+  document.querySelectorAll('a[href$="MacBridge.apk"]').forEach((link) => {
     link.addEventListener("click", () => {
       setTimeout(() => openLootModal("android"), 180);
     });

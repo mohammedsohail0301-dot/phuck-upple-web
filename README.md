@@ -1,6 +1,6 @@
-# phuck-upple-web
+# MacBridge Web
 
-Tactical 2.5D green / black / white landing & interactive install-guide website for **phuck-upple** (macOS) and **phuck#upple** (Android).
+Tactical 2.5D green / black / white landing & interactive install-guide website for **MacBridge** (macOS & Android).
 
 ## Deploy on Vercel
 1. Import `phuck-upple-web` from GitHub in Vercel.
